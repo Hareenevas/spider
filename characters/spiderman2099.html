@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spider-Man 2099</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    linear-gradient(
+    rgba(0,0,0,.70),
+    rgba(0,0,0,.70)),
+    url("../images/miguel-bg.jpg");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+}
+
+/* Floating Web Corners */
+
+.web-left,
+.web-right{
+
+    position:absolute;
+
+    top:0;
+
+    width:280px;
+    height:280px;
+
+    background:url("../images/web.png");
+    background-size:contain;
+    background-repeat:no-repeat;
+
+    opacity:.7;
+}
+
+.web-left{
+    left:0;
+    animation:webFloat 5s infinite ease-in-out;
+}
+
+.web-right{
+    right:0;
+    animation:webFloat 5s infinite ease-in-out reverse;
+}
+
+@keyframes webFloat{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(20px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+
+}
+
+/* Futuristic Glass Card */
+
+.container{
+
+    text-align:center;
+
+    background:rgba(0,0,0,.40);
+
+    backdrop-filter:blur(15px);
+
+    padding:40px;
+
+    border-radius:25px;
+
+    border:2px solid rgba(0,150,255,.3);
+
+    box-shadow:
+    0 0 25px rgba(0,120,255,.7),
+    0 0 60px rgba(255,0,0,.25);
+
+}
+
+/* Character Render */
+
+.hero{
+
+    width:350px;
+
+    max-width:90%;
+
+    margin-bottom:20px;
+
+    filter:
+    drop-shadow(0 0 20px #00aaff)
+    drop-shadow(0 0 40px #ff0033);
+
+}
+
+/* Heading */
+
+h1{
+
+    color:white;
+
+    font-size:55px;
+
+    margin-bottom:15px;
+
+    text-shadow:
+    0 0 10px #00aaff,
+    0 0 20px #00aaff,
+    0 0 35px #ff0033;
+
+}
+
+/* Subtitle */
+
+p{
+
+    color:#e0e0e0;
+
+    font-size:22px;
+
+    letter-spacing:1px;
+
+}
+
+/* Cyber Grid Overlay */
+
+body::before{
+
+content:"";
+
+position:absolute;
+
+width:100%;
+height:100%;
+
+background-image:
+
+linear-gradient(
+90deg,
+transparent 49%,
+rgba(0,170,255,.08) 50%,
+transparent 51%
+),
+
+linear-gradient(
+transparent 49%,
+rgba(0,170,255,.08) 50%,
+transparent 51%
+);
+
+background-size:80px 80px;
+
+pointer-events:none;
+
+}
+
+/* Cyber Glow Line */
+
+body::after{
+
+content:"";
+
+position:absolute;
+
+top:0;
+left:0;
+
+width:100%;
+height:4px;
+
+background:
+linear-gradient(
+90deg,
+transparent,
+#00aaff,
+#ff0033,
+transparent);
+
+box-shadow:
+0 0 20px #00aaff,
+0 0 30px #ff0033;
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="web-left"></div>
+
+<div class="web-right"></div>
+
+<div class="container">
+
+    <h1>WELCOME TO SPIDER-MAN 2099'S WORLD</h1>
+
+    <p>Miguel O'Hara - Guardian of the Future</p>
+
+</div>
+
+</body>
+</html>

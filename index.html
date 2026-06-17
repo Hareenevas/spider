@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spider-Verse Login</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    linear-gradient(rgba(0,0,0,.6),
+    rgba(0,0,0,.6)),
+    url("https://images.unsplash.com/photo-1477959858617-67f85cf4f1df");
+
+    background-size:cover;
+    background-position:center;
+}
+
+/* Web Overlay */
+
+body::before{
+
+content:"";
+
+position:absolute;
+
+width:100%;
+height:100%;
+
+background-image:
+linear-gradient(
+90deg,
+transparent 49%,
+rgba(255,255,255,.08) 50%,
+transparent 51%),
+
+linear-gradient(
+transparent 49%,
+rgba(255,255,255,.08) 50%,
+transparent 51%);
+
+background-size:80px 80px;
+
+pointer-events:none;
+
+}
+
+/* Login Box */
+
+.login-box{
+
+width:420px;
+
+padding:40px;
+
+background:rgba(0,0,0,.8);
+
+border-radius:25px;
+
+text-align:center;
+
+border:3px solid #e62429;
+
+box-shadow:
+0 0 20px #e62429,
+0 0 40px #0047ab;
+
+backdrop-filter:blur(8px);
+
+z-index:10;
+
+}
+
+/* Logo */
+
+.logo{
+
+font-size:40px;
+
+color:white;
+
+margin-bottom:10px;
+
+text-shadow:
+0 0 10px #e62429,
+0 0 20px #0047ab;
+
+}
+
+.logo span{
+color:#e62429;
+}
+
+/* Subtitle */
+
+.subtitle{
+
+color:#ddd;
+
+margin-bottom:25px;
+
+font-size:14px;
+
+}
+
+/* Inputs */
+
+input{
+
+width:100%;
+
+padding:15px;
+
+margin:12px 0;
+
+border:none;
+
+outline:none;
+
+border-radius:10px;
+
+background:#1a1a1a;
+
+color:white;
+
+font-size:16px;
+
+}
+
+/* Button */
+
+button{
+
+width:100%;
+
+padding:15px;
+
+margin-top:15px;
+
+border:none;
+
+border-radius:10px;
+
+background:#e62429;
+
+color:white;
+
+font-size:18px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+background:#0047ab;
+
+transform:scale(1.05);
+
+}
+
+/* Spider Animation */
+
+.spider{
+
+position:absolute;
+
+top:-100px;
+
+left:50%;
+
+width:80px;
+
+transform:translateX(-50%);
+
+animation:dropSpider 7s infinite;
+
+}
+
+@keyframes dropSpider{
+
+0%{
+top:-100px;
+}
+
+50%{
+top:180px;
+}
+
+100%{
+top:-100px;
+}
+
+}
+
+/* Spider Thread */
+
+.thread{
+
+position:absolute;
+
+left:50%;
+
+top:0;
+
+width:2px;
+
+height:220px;
+
+background:white;
+
+transform:translateX(-50%);
+
+}
+
+/* Welcome Text */
+
+.welcome{
+
+color:white;
+
+font-size:13px;
+
+margin-bottom:20px;
+
+letter-spacing:2px;
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="thread"></div>
+
+<img src="images/spider.png" class="spider">
+
+<div class="login-box">
+
+<div class="logo">
+🕷 <span>SPIDER</span>-VERSE
+</div>
+
+<div class="welcome">
+WELCOME TO THE MULTIVERSE
+</div>
+
+<form id="loginForm">
+
+<input
+type="text"
+placeholder="Username"
+required>
+
+<input
+type="password"
+placeholder="Password"
+required>
+
+<button type="submit">
+ENTER THE SPIDER-VERSE
+</button>
+
+</form>
+
+</div>
+
+<script>
+
+document
+.getElementById("loginForm")
+.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+window.location.href="register.html";
+
+});
+
+</script>
+
+</body>
+</html>
